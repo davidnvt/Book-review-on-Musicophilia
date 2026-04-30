@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Musicophilia Book Review | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .reading-section strong, .reading-section b {
+            font-weight: 700;
+            color: #1f3e48;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .mc-option {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .mc-option label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 40px;
+            transition: 0.1s;
+            font-size: 0.73rem;
+            border: 1px solid #e9edf2;
+        }
+        .mc-option input {
+            margin: 0;
+            accent-color: var(--accent);
+        }
+        .drag-drop-area {
+            margin-bottom: 20px;
+        }
+        .question-drag-row {
+            background: #ffffff;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            padding: 12px 15px;
+            border: 1px solid #eef2f8;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .question-stem {
+            flex: 1;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #1f3e48;
+        }
+        .drop-zone {
+            min-width: 240px;
+            background: #f4f9fe;
+            border: 2px dashed #b9cfdf;
+            border-radius: 40px;
+            padding: 6px 16px;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2c6e5c;
+            transition: all 0.1s;
+            cursor: pointer;
+        }
+        .drop-zone.drag-over {
+            background: #e0f0ea;
+            border-color: var(--accent);
+        }
+        .drop-zone.has-value {
+            background: #eef5f2;
+            border: 2px solid var(--accent);
+            color: #1e5a48;
+        }
+        .drag-options-container {
+            background: #f0f5fc;
+            border-radius: 28px;
+            padding: 16px 18px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+        .drag-options-title {
+            font-weight: 700;
+            font-size: 0.7rem;
+            margin-bottom: 12px;
+            color: #1f3e48;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .drag-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .drag-option {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 16px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #dce5ed;
+            cursor: grab;
+            transition: 0.1s;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .drag-option:active {
+            cursor: grabbing;
+        }
+        .drag-option.dragging {
+            opacity: 0.5;
+        }
+        .instruction-text {
+            background: #f0f4fa;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+        .question-block {
+            margin-bottom: 18px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+        }
+        .tf-radio-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .tf-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 32px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44,156,110,0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255,255,245,0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .clear-drop {
+            font-size: 0.6rem;
+            background: none;
+            border: none;
+            color: #8aa9bc;
+            margin-left: 8px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+            .drop-zone { min-width: 180px; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-music"></i> Book review on Musicophilia<br><span style="font-size:0.85rem; font-style:italic;">Norman M. Weinberger reviews the latest work of Oliver Sacks on music.</span></h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-book-open"></i> IELTS Practice: Book Review</span>
+            </div>
+        </div>
+        <p><strong>A</strong> Music and the brain are both endlessly fascinating subjects, and as a neuroscientist specializing in auditory learning and memory, I find them especially intriguing. So I had high expectations of <strong>Musicophilia</strong>, the latest offering from neurologist and prolific author Oliver Sacks. And I confess to feeling a little guilty reporting that my reactions to the book are mixed.</p>
+        <p><strong>B</strong> Sacks himself is the best part of <strong>Musicophilia</strong>. He richly documents his own life in the book and reveals highly personal experiences. The photograph of him on the cover of the book - which shows him wearing headphones, eyes closed, clearly enchanted as he listens to Alfred Brendel perform Beethoven's <strong>Pathétique Sonata</strong> - makes a positive impression that is borne out by the contents of the book. Sacks's voice throughout is steady and erudite but never pontifical. He is neither self-conscious nor self-promoting.</p>
+        <p><strong>C</strong> The preface gives a good idea of what the book will deliver. In it, Sacks explains that he wants to convey the insights gleaned from the "enormous and rapidly growing body of work on the neural underpinnings of musical perception and imagery, and the complex and often bizarre disorders to which these are prone." He also stresses the importance of "the simple art of observation" and "the richness of the human context." He wants to combine "observation and description with the latest in technology," he says, and to imaginatively enter into the experience of his patients and subjects. The reader can see that Sacks, who has been practicing neurology for 40 years, is torn between the "old-fashioned" path of observation and the new-fangled, high-tech approach: He knows that he needs to take heed of the latter, but his heart lies with the former.</p>
+        <p><strong>D</strong> The book consists mainly of detailed descriptions of cases, most of them involving patients whom Sacks has seen in his practice. Brief discussions of contemporary neuroscientific reports are sprinkled liberally throughout the text. Part I, "Haunted by Music," begins with the strange case of <strong>Tony Cicoria</strong>, a nonmusical, middle-aged surgeon who was consumed by a love of music after being hit by lightning. He suddenly began to crave listening to piano music, which he had never cared for in the past. He started to play the piano and then to compose music, which arose spontaneously in his mind in a "torrent" of notes. How could this happen? Was the cause psychological? (He had had a near-death experience when the lightning struck him.) Or was it the direct result of a change in the auditory regions of his cerebral cortex? Electroencephalography (EEG) showed his brain waves to be normal in the mid-1990s, just after his trauma and subsequent "conversion" to music. There are now more sensitive tests, but Cicoria has declined to undergo them; he does not want to delve into the causes of his musicality. What a shame!</p>
+        <p><strong>E</strong> Part II, "A Range of Musicality," covers a wider variety of topics, but unfortunately, some of the chapters offer little or nothing that is new. For example, chapter 13, which is five pages long, merely notes that the blind often have better hearing than the sighted. The most interesting chapters are those that present the strangest cases. Chapter 8 is about "amusia," an inability to hear sounds like music, and "dysharmonia," a highly specific impairment of the ability to hear harmony, with the ability to understand melody left intact. Such specific "dissociations" are found throughout the cases Sacks recounts.</p>
+        <p><strong>F</strong> To Sacks's credit, part III, "Memory, Movement and Music," brings us into the underappreciated realm of <strong>music therapy</strong>. Chapter 16 explains how "melodic intonation therapy" is being used to help expressive aphasic patients (those unable to express their thoughts verbally following a stroke or other cerebral incident) once again become capable of fluent speech. In chapter 20, Sacks demonstrates the near-miraculous power of music to animate Parkinson's patients and other people with severe movement disorders, even those who are frozen into odd postures. Scientists cannot yet explain how music achieves this effect.</p>
+        <p><strong>G</strong> To readers who are unfamiliar with neuroscience and music behavior, <strong>Musicophilia</strong> may be something of a revelation. But the book will not satisfy those seeking the causes and implications of the phenomena Sacks describes. For one thing, Sacks appears to be more at ease discussing patients than discussing experiments. And he tends to be rather uncritical in accepting scientific findings and theories.</p>
+        <p><strong>H</strong> It's true that the causes of music-brain oddities remain poorly understood. However, Sacks could have done more to draw out some of the implications of the careful observations that he and other neurologists have made and of the treatments that have been successful. For example, he might have noted that the many specific dissociations among components of music comprehension, such as loss of the ability to perceive harmony but not melody, indicate that there is <strong>no music center in the brain</strong>. Because many people who read the book are likely to believe in the brain localisation of all mental functions, this was a missed educational opportunity.</p>
+        <p><strong>I</strong> Another conclusion one could draw is that there seem to be no "cures" for neurological problems involving music. A drug can alleviate a symptom in one patient and aggravate it in another or can have both positive and negative effects in the same patient. Treatments mentioned seem to be almost exclusively antiepileptic medications, which "damp down" the excitability of the brain in general; their effectiveness varies widely.</p>
+        <p><strong>J</strong> Finally, in many of the cases described here the patient with music-brain symptoms is reported to have "normal" EEG results. Although Sacks recognises the existence of new technologies, among them far more sensitive ways to analyze brain waves than the standard neurological EEG test, he does not call for their use. In fact, although he exhibits the greatest compassion for patients, he conveys no sense of urgency about the pursuit of new avenues in the diagnosis and treatment of music-brain disorders. This absence echoes the book's preface, in which Sacks expresses fear that "the simple art of observation may be lost" if we rely too much on new technologies. He does call for both approaches, though, and we can only hope that the neurological community will respond.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <!-- QUESTIONS 1–4 Multiple Choice -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 1–4</div>
+                <div class="instruction-text">
+                    Choose the correct letter, <strong>A, B, C or D</strong>.<br>
+                    Write the correct letter in boxes <strong>1–4</strong> on your answer sheet.
+                </div>
+                <div class="question-block" id="q1-block">
+                    <div class="question-text"><strong>1.</strong> Why does the writer have a mixed feeling about the book?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q1" value="A"> A. The guilty feeling made him so.</label>
+                        <label><input type="radio" name="q1" value="B"> B. The writer expected it to be better than it was.</label>
+                        <label><input type="radio" name="q1" value="C"> C. Sacks failed to include his personal stories in the book.</label>
+                        <label><input type="radio" name="q1" value="D"> D. This is the only book written by Sacks.</label>
+                    </div>
+                    <div id="exp-1" class="explanation-box"></div>
+                </div>
+                <div class="question-block" id="q2-block">
+                    <div class="question-text"><strong>2.</strong> What is the best part of the book?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q2" value="A"> A. the photo of Sacks listening to music</label>
+                        <label><input type="radio" name="q2" value="B"> B. the tone of voice of the book</label>
+                        <label><input type="radio" name="q2" value="C"> C. the autobiographical description in the book</label>
+                        <label><input type="radio" name="q2" value="D"> D. the description of Sacks' wealth</label>
+                    </div>
+                    <div id="exp-2" class="explanation-box"></div>
+                </div>
+                <div class="question-block" id="q3-block">
+                    <div class="question-text"><strong>3.</strong> In the preface, what did Sacks try to achieve?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q3" value="A"> A. make a herald introduction of the research work and technique applied</label>
+                        <label><input type="radio" name="q3" value="B"> B. give a detailed description of various musical disorders</label>
+                        <label><input type="radio" name="q3" value="C"> C. explain why he needs to do away with the simple observation</label>
+                        <label><input type="radio" name="q3" value="D"> D. explain why he needs to do away with the simple observation</label>
+                    </div>
+                    <div id="exp-3" class="explanation-box"></div>
+                </div>
+                <div class="question-block" id="q4-block">
+                    <div class="question-text"><strong>4.</strong> What is disappointing about Tony Cicoria's case?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q4" value="A"> A. He refuses to have further tests.</label>
+                        <label><input type="radio" name="q4" value="B"> B. He can't determine the cause of his sudden musicality.</label>
+                        <label><input type="radio" name="q4" value="C"> C. He nearly died because of the lightning.</label>
+                        <label><input type="radio" name="q4" value="D"> D. His brain waves were too normal to show anything.</label>
+                    </div>
+                    <div id="exp-4" class="explanation-box"></div>
+                </div>
+            </div>
+
+            <!-- QUESTIONS 5–10 TRUE / FALSE / NOT GIVEN -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 5–10</div>
+                <div class="instruction-text">
+                    Do the following statements agree with the views of the writer?<br>
+                    Write <strong>TRUE</strong> if the statement agrees, <strong>FALSE</strong> if it contradicts, <strong>NOT GIVEN</strong> if impossible to say.
+                </div>
+                <div id="tf-questions">
+                    <div class="question-block"><div class="question-text"><strong>5.</strong> It is difficult to give a well-reputable writer a less than totally favorable review.</div><div class="tf-radio-group" data-q="5"><label><input type="radio" name="q5" value="TRUE"> True</label><label><input type="radio" name="q5" value="FALSE"> False</label><label><input type="radio" name="q5" value="NOT GIVEN"> Not Given</label></div><div id="exp-5" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>6.</strong> Beethoven's Pathétique Sonata is a good treatment for musical disorders.</div><div class="tf-radio-group" data-q="6"><label><input type="radio" name="q6" value="TRUE"> True</label><label><input type="radio" name="q6" value="FALSE"> False</label><label><input type="radio" name="q6" value="NOT GIVEN"> Not Given</label></div><div id="exp-6" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>7.</strong> Sacks believes technological methods are of little importance compared with traditional observation when studying his patients.</div><div class="tf-radio-group" data-q="7"><label><input type="radio" name="q7" value="TRUE"> True</label><label><input type="radio" name="q7" value="FALSE"> False</label><label><input type="radio" name="q7" value="NOT GIVEN"> Not Given</label></div><div id="exp-7" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>8.</strong> It is difficult to understand why music therapy is undervalued.</div><div class="tf-radio-group" data-q="8"><label><input type="radio" name="q8" value="TRUE"> True</label><label><input type="radio" name="q8" value="FALSE"> False</label><label><input type="radio" name="q8" value="NOT GIVEN"> Not Given</label></div><div id="exp-8" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>9.</strong> Sacks held little skepticism when borrowing other theories and findings in describing reasons and notions for phenomena he depicts in the book.</div><div class="tf-radio-group" data-q="9"><label><input type="radio" name="q9" value="TRUE"> True</label><label><input type="radio" name="q9" value="FALSE"> False</label><label><input type="radio" name="q9" value="NOT GIVEN"> Not Given</label></div><div id="exp-9" class="explanation-box"></div></div>
+                    <div class="question-block"><div class="question-text"><strong>10.</strong> Sacks is in a rush to use new testing methods to do treatment for patients.</div><div class="tf-radio-group" data-q="10"><label><input type="radio" name="q10" value="TRUE"> True</label><label><input type="radio" name="q10" value="FALSE"> False</label><label><input type="radio" name="q10" value="NOT GIVEN"> Not Given</label></div><div id="exp-10" class="explanation-box"></div></div>
+                </div>
+            </div>
+
+            <!-- QUESTIONS 11–14 MATCHING ENDINGS (Drag & Drop) -->
+            <div class="quiz-card">
+                <div class="section-title">🔗 Questions 11–14</div>
+                <div class="instruction-text">
+                    <i class="fas fa-arrows-alt"></i> <strong>Drag and drop</strong> the correct ending (A–F) into each box.<br>
+                    Each option can be used <strong>only once</strong>.
+                </div>
+                <div class="drag-drop-area" id="dragDropArea">
+                    <div class="question-drag-row" data-qid="11"><div class="question-stem"><strong>11.</strong> The content covered dissociations in understanding between harmony and melody</div><div class="drop-zone" data-for="11" data-value="">⬅️ Drag answer here</div></div>
+                    <div class="question-drag-row" data-qid="12"><div class="question-stem"><strong>12.</strong> The study of treating musical disorders</div><div class="drop-zone" data-for="12" data-value="">⬅️ Drag answer here</div></div>
+                    <div class="question-drag-row" data-qid="13"><div class="question-stem"><strong>13.</strong> The EEG scans of Sacks' patients</div><div class="drop-zone" data-for="13" data-value="">⬅️ Drag answer here</div></div>
+                    <div class="question-drag-row" data-qid="14"><div class="question-stem"><strong>14.</strong> Sacks believes testing based on new technologies</div><div class="drop-zone" data-for="14" data-value="">⬅️ Drag answer here</div></div>
+                </div>
+                <div class="drag-options-container">
+                    <div class="drag-options-title"><i class="fas fa-grip-vertical"></i> Options (A–F) – drag each once:</div>
+                    <div class="drag-options" id="dragOptions">
+                        <div class="drag-option" draggable="true" data-value="A" data-text="A. show no music-brain disorders.">A. show no music-brain disorders.</div>
+                        <div class="drag-option" draggable="true" data-value="B" data-text="B. indicates that medication can have varied results.">B. indicates that medication can have varied results.</div>
+                        <div class="drag-option" draggable="true" data-value="C" data-text="C. is key for the neurological community to unravel the mysteries.">C. is key for the neurological community to unravel the mysteries.</div>
+                        <div class="drag-option" draggable="true" data-value="D" data-text="D. should not be used in isolation.">D. should not be used in isolation.</div>
+                        <div class="drag-option" draggable="true" data-value="E" data-text="E. indicate that not everyone can receive a good education.">E. indicate that not everyone can receive a good education.</div>
+                        <div class="drag-option" draggable="true" data-value="F" data-text="F. show a misconception that there is a function centre localized in the brain.">F. show a misconception that there is a function centre localized in the brain.</div>
+                    </div>
+                </div>
+                <div id="exp-matching" class="explanation-box"></div>
+            </div>
+
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // CORRECT ANSWERS (based on passage analysis)
+    const CORRECT = {
+        q1: "B", q2: "C", q3: "A", q4: "A",
+        q5: "TRUE", q6: "NOT GIVEN", q7: "FALSE", q8: "NOT GIVEN", q9: "TRUE", q10: "FALSE",
+        q11: "F", q12: "B", q13: "A", q14: "D"
+    };
+
+    let submitted = false;
+    let usedValues = new Set();
+
+    function updateUsedValues() {
+        usedValues.clear();
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            const val = zone.getAttribute('data-value');
+            if (val && val !== "") usedValues.add(val);
+        });
+    }
+
+    function clearDropZone(zone) {
+        if (submitted) return;
+        const oldVal = zone.getAttribute('data-value');
+        if (oldVal) usedValues.delete(oldVal);
+        zone.innerHTML = '⬅️ Drag answer here';
+        zone.setAttribute('data-value', '');
+        zone.classList.remove('has-value');
+        updateUsedValues();
+    }
+
+    function setDropZone(zone, letter, fullText) {
+        if (usedValues.has(letter) && zone.getAttribute('data-value') !== letter) {
+            alert(`Option ${letter} is already used. Each ending can be used only once.`);
+            return false;
+        }
+        const oldVal = zone.getAttribute('data-value');
+        if (oldVal && oldVal !== letter) usedValues.delete(oldVal);
+        zone.innerHTML = `<strong>${letter}</strong> · ${fullText.substring(3)} <button class="clear-drop" title="Clear">✖</button>`;
+        zone.setAttribute('data-value', letter);
+        zone.classList.add('has-value');
+        usedValues.add(letter);
+        const clearBtn = zone.querySelector('.clear-drop');
+        if (clearBtn) clearBtn.addEventListener('click', (e) => { e.stopPropagation(); if(!submitted) clearDropZone(zone); });
+        return true;
+    }
+
+    function initDragDrop() {
+        const draggables = document.querySelectorAll('.drag-option');
+        const dropZones = document.querySelectorAll('.drop-zone');
+        draggables.forEach(drag => {
+            drag.setAttribute('draggable', 'true');
+            drag.addEventListener('dragstart', e => {
+                if(submitted) { e.preventDefault(); return false; }
+                e.dataTransfer.setData('text/plain', JSON.stringify({ value: drag.getAttribute('data-value'), text: drag.innerText }));
+                drag.classList.add('dragging');
+            });
+            drag.addEventListener('dragend', e => drag.classList.remove('dragging'));
+        });
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+            zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+            zone.addEventListener('drop', e => {
+                e.preventDefault();
+                if(submitted) return;
+                zone.classList.remove('drag-over');
+                let data;
+                try { data = JSON.parse(e.dataTransfer.getData('text/plain')); } catch(err) { return; }
+                if(data) setDropZone(zone, data.value, data.text);
+            });
+        });
+        updateUsedValues();
+    }
+
+    function getDragAnswer(qNum) {
+        const zone = document.querySelector(`.drop-zone[data-for="${qNum}"]`);
+        return zone ? zone.getAttribute('data-value') : "";
+    }
+
+    function getRadioValue(name) { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? r.value : ""; }
+
+    function getExplanation(questionNum, userAns, correctAns) {
+        const explanations = {
+            1: "Paragraph A: writer had high expectations but reactions mixed → expected better. (B)",
+            2: "Paragraph B: 'Sacks himself is the best part... He richly documents his own life' → autobiographical description (C).",
+            3: "Preface (paragraph C): Sacks wants to convey insights from neural research & combine observation with technology → introduction of research & technique (A).",
+            4: "Paragraph D: Cicoria declined more sensitive tests; 'What a shame!' → refuses further tests (A).",
+            5: "Paragraph A: 'confess to feeling a little guilty' → difficult to give negative review. TRUE.",
+            6: "No mention of sonata as treatment. NOT GIVEN.",
+            7: "Paragraph C: Sacks knows he needs high-tech but heart lies with observation – not 'little importance'. FALSE.",
+            8: "Paragraph F says music therapy underappreciated, but no statement why difficult to understand. NOT GIVEN.",
+            9: "Paragraph G: 'tends to be rather uncritical in accepting scientific findings' → little skepticism. TRUE.",
+            10: "Paragraph J: 'he does not call for their use' & 'no sense of urgency' → opposite of in a rush. FALSE.",
+            11: "Paragraphs E & H: dissociations indicate no single music center → misconception of localized centre (F).",
+            12: "Paragraph I: medications vary widely in effect → varied results (B).",
+            13: "Paragraph D & J: 'normal' EEG results despite disorders → show no music-brain disorders (A).",
+            14: "Paragraph J & C: fears over-reliance, wants both approaches → not used in isolation (D)."
+        };
+        let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        return `<strong>${status}</strong><br>Your: ${userAns || 'blank'} | Correct: ${correctAns}<br><br>📖 ${explanations[questionNum] || "Explanation based on passage."}`;
+    }
+
+    function evaluateQuiz() {
+        if(submitted) return;
+        let total = 0;
+        for(let i=1; i<=4; i++) {
+            const u = getRadioValue(`q${i}`), c = CORRECT[`q${i}`];
+            if(u === c) total++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if(expDiv) { expDiv.innerHTML = getExplanation(i, u, c); expDiv.classList.add("show"); }
+        }
+        for(let i=5; i<=10; i++) {
+            const u = getRadioValue(`q${i}`), c = CORRECT[`q${i}`];
+            if(u === c) total++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if(expDiv) { expDiv.innerHTML = getExplanation(i, u, c); expDiv.classList.add("show"); }
+        }
+        let matchHtml = `<strong>📌 Sentence endings (11–14) results</strong><br>`;
+        for(let i=11; i<=14; i++) {
+            const u = getDragAnswer(i), c = CORRECT[`q${i}`];
+            if(u === c) total++;
+            matchHtml += `<p><strong>${i}.</strong> Your: ${u || 'none'} → ${u===c ? '✓ Correct' : '✗ Wrong (correct: '+c+')'}</p>`;
+        }
+        const matchExp = document.getElementById("exp-matching");
+        if(matchExp) { matchExp.innerHTML = matchHtml + `<div style="margin-top:8px;">💡 11(F): dissociations → no music centre misconception; 12(B): medication varied results; 13(A): EEG normal → no disorders shown; 14(D): new tech not in isolation.</div>`; matchExp.classList.add("show"); }
+        document.getElementById("scoreDisplay").innerText = `${total} / 14`;
+        document.querySelectorAll('input[type="radio"], .drag-option, .drop-zone, .clear-drop').forEach(el => { if(el.id !== "resetQuizBtn") { if(el.classList?.contains('drag-option')) el.setAttribute('draggable', 'false'); el.disabled = true; } });
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        for(let i=1; i<=10; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if(exp) exp.classList.remove("show");
+        }
+        document.querySelectorAll('.drop-zone').forEach(z => { z.innerHTML = '⬅️ Drag answer here'; z.setAttribute('data-value',''); z.classList.remove('has-value'); });
+        usedValues.clear();
+        updateUsedValues();
+        const matchExp = document.getElementById("exp-matching");
+        if(matchExp) matchExp.classList.remove("show");
+        document.querySelectorAll('.drag-option').forEach(el => { el.setAttribute('draggable', 'true'); el.disabled = false; });
+        document.querySelectorAll('input, .clear-drop, .drop-zone').forEach(el => el.disabled = false);
+        document.getElementById("scoreDisplay").innerText = "0 / 14";
+        initDragDrop(); // reattach fresh
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        initDragDrop();
+        document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+        document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+    });
+</script>
+</body>
+</html>
